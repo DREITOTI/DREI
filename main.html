@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <title>Adrian · Portfolio</title>
+    <!-- Font and stylesheet resources for typography, layout, and gallery styling. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsiveness.css" />
+    <link rel="stylesheet" href="css/gallery.css">
+  </head>
+
+  <body>
+    <!-- Fixed site navigation with section links and theme/mobile controls. -->
+    <nav>
+
+      <a class="lg" href="#home">
+        <img src="svg/logo-icon.svg" alt="Adrian" />Drei<small class="mono">.dev_</small></a>
+
+      <div class="nl" id="site-links">
+       <a href="#about">About</a><a href="#gallery">Gallery</a>
+       <a href="#projects">Projects</a><a href="#skills">Skills</a>
+       <a href="#education">Education</a><a href="#achievements">Achievements</a>
+       <a href="#experience">Experience</a>
+       <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-links">
+          <span></span><span></span><span></span>
+        </button>
+        <button id="th" title="Toggle theme">☾</button>
+      </div>
+    </nav>
+
+
+<!-- ============== HOME SECTION ============== -->
+    <!-- Introduction, animated role title, profile illustration, and summary stats. -->
+    <section id="home">
+      <div class="hero">
+        <div>
+          <span class="badge mono">BSIT · Aklan State University</span>
+          <h1>HEY, I'M<br /><span>DREITOTI</span></h1>
+          <div class="mono" style="margin: 8px 0"> 
+          &gt; <span id="type">Software Engineering</span>
+          <span class="ac">▌</span>
+        
+        </div>
+          <p style="max-width: 520px">
+            An aspiring <b>Software Engineering</b> student with a passion for coding and creating innovative solutions to complex problems. I’m always learning new languages and technologies, and I enjoy working on personal projects and contributing to open source.
+          </p>
+
+          <a class="btn p" href="#contact">Contact me →</a>
+          <a class="btn" href="#gallery">See my photos</a>
+
+        </div>
+
+
+<!-- LOGO IN HOME YA -->
+        <div class="emb">
+          <div class="r"></div>
+          <div class="c"><img src="/images/IMG_3702.jpg" alt="Adrian"/></div>
+          
+          <span class="f mono" style="top: 26%; left: 2%">Python</span>
+          <span class="f mono" style="top: 44%; right: -2%">JavaScript</span>
+          <span class="f mono" style="bottom: 10%; left: 12%">Java</span>
+        </div>
+      </div>
+
+
+
+
+
+
+
+<!-- ==== STATS IN HOME -->
+      <div class="stats">
+        <div class="card"><b>8</b><span>Skills &amp; tools</span></div>
+        <div class="card"><b>2026</b><span>Started BSIT</span></div>
+        <div class="card"><b>3</b><span>Schools attended</span></div>
+        <div class="card"><b>7</b><span>Ongoing experiences</span></div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+<!-- ============== ABOUT SECTION ============== -->
+<!-- Personal introduction, social links, profile details, and local clock. -->
+<section id="about">
+  <div class="tag mono">[01] About me</div>
+    <h2>From Kalibo, <em>building outward.</em></h2>
+      <div class="two" style="margin-top: 30px">
+        <div>
+          <p>
+            I’m a <b class="ac">BS Information Technology</b> student, majoring
+            in Software Engineering, at Aklan State University.
+          </p>
+
+          <p>
+            I love coding and solving tricky problems. In my free time I work on
+            personal projects, contribute to open source, and keep up with
+            what’s new in tech.
+          </p>
+
+<!-- === LINKS IN ABOUT ME SECtION YA -->
+    <a class="btn" href="https://github.com/DREITOTI" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn"href="https://www.instagram.com/hajeianzx/" target="_blank" rel="noopener" >Instagram</a>
+    <a class="btn" href="https://open.spotify.com/user/31pcgafwyv6a7m55qvsb3osqpbti" target="_blank" rel="noopener">Spotify</a>
+
+  </div>
+        
+
+
+  <!-- ============= CARD BOX IN ABOUT ME SECTION ============= -->
+  <div class="card">
+    <div class="kv">
+            <div><small>Course</small>BS Information Technology</div>
+            <div><small>Major</small>Software Engineering</div>
+            <div><small>School</small>Aklan State University</div>
+            <div><small>Location</small>Kalibo, Aklan</div>
+          </div>
+
+          <ul class="learn">
+            <li>Web development<span>HTML · CSS · JS</span></li>
+            <li>Programming<span>Python · Java</span></li>
+            <li>Open source on GitHub<span>Contributing</span></li>
+          </ul>
+          <div class="mono" style="font-size: 12px; color: var(--m); margin-top: 10px">
+            Local time <b id="clock">--:--:--
+            </b>
+          </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+    <!-- Photo gallery section; JavaScript fills the carousel container. -->
+    <!-- ======d======== GALLERY SECTION ============== -->
+<section id="gallery">
+  <div class="tag mono">[02] My photos</div>
+      <h2>The <em>gallery.</em></h2>
+      <p>Tap any photo to view it larger.</p>
+
+    <div class="gal" id="gal"></div>
+</section>
+
+
+
+
+
+
+<!-- ============== PROJECTS SECTION ============== -->
+<!-- Selected projects with descriptions, technologies, and project links. -->
+<section id="projects">
+  <div class="tag mono">[03] Projects I built</div>
+  <h2>Selected <em>work.</em></h2>
+  <p>Web projects and tools I created, from personal utilities to portfolio websites.</p>
+
+  <div class="projects-grid">
+    <article class="card project-card">
+      <div class="project-preview portfolio-preview">
+        <span class="mono">MAIN-PORTFOLIO</span>
+        <div class="project-preview-mark">MP</div>
+      </div>
+      <div class="project-content">
+        <div class="project-meta mono">
+          <span>Web portfolio</span>
+          <span>2026</span>
+        </div>
+        <h3>Main Portfolio</h3>
+        <p>A personal portfolio website for presenting my profile, skills, photos, and experience.</p>
+        <div class="project-tags" aria-label="Technologies used">
+          <span class="tg mono">HTML</span>
+          <span class="tg mono">CSS</span>
+          <span class="tg mono">JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a class="btn p" href="https://main-portfolio-nu.vercel.app" target="_blank" rel="noopener">Live site</a>
+          <a class="btn" href="https://github.com/DREITOTI/MAIN-PORTFOLIO" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card project-card">
+      <div class="project-preview study-preview">
+        <span class="mono">STUDY HELPER</span>
+        <div class="project-preview-mark">SH</div>
+      </div>
+      <div class="project-content">
+        <div class="project-meta mono">
+          <span>Web application</span>
+          <span>2026</span>
+        </div>
+        <h3>Study Helper</h3>
+        <p>A single-site study app designed to help students stay focused and build better study habits.</p>
+        <div class="project-tags" aria-label="Technologies used">
+          <span class="tg mono">HTML</span>
+          <span class="tg mono">CSS</span>
+          <span class="tg mono">JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a class="btn p" href="https://github.com/DREITOTI/Study-Helper" target="_blank" rel="noopener">View project</a>
+          <!-- <a class="btn" href="https://github.com/DREITOTI/Study-Helper" target="_blank" rel="noopener">GitHub</a> -->
+        </div>
+      </div>
+    </article>
+
+    <article class="card project-card">
+      <div class="project-preview wifi-preview">
+        <span class="mono">WIFI CHECKER</span>
+        <div class="project-preview-mark">WC</div>
+      </div>
+      <div class="project-content">
+        <div class="project-meta mono">
+          <span>Network tool</span>
+          <span>2026</span>
+        </div>
+        <h3>WiFi Checker</h3>
+        <p>A browser-based internet speed checker that measures download speed, upload speed, and ping.</p>
+        <div class="project-tags" aria-label="Technologies used">
+          <span class="tg mono">Python</span>
+          <span class="tg mono">HTML</span>
+          <span class="tg mono">CSS</span>
+        </div>
+        <div class="project-links">
+          <a class="btn p" href="https://github.com/DREITOTI/Wifi-Checker-by-Python" target="_blank" rel="noopener">View project</a>
+          <!-- <a class="btn" href="https://github.com/DREITOTI/Wifi-Checker-by-Python" target="_blank" rel="noopener">GitHub</a> -->
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============== SKILLS SECTION ============== -->
+<!-- Interactive skill orbit, category filters, and skill group cards. -->
+<section id="skills">
+  <div class="tag mono">[04] Skills</div>
+    <h2>What I <em>work with.</em></h2>
+      <p>
+        Pick a category to light it up in the orbit. Hover a planet to pause it,
+        or click it to jump to its group.
+      </p>
+
+    <div class="sk">
+      <div class="card">
+        <div class="orbit" id="orbit"><div class="core">DT</div></div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div id="cats"></div>
+
+  </div>
+</section>
+
+
+<!-- Education history presented as a chronological timeline. -->
+<!-- ============== GALLERY SECTION ============== -->
+<section id="education">
+  <div class="tag mono">[05] My background</div>
+    <h2>Where I <em>studied.</em></h2>
+    
+    <div class="tl">
+      <div class="card it">
+        <div class="tag mono" style="font-size: 11px">2026 — Present</div>
+          <h3>BS in Information Technology (Software Engineering)</h3>
+          <p>
+            Aklan State University · Focused on web development, software
+            design, and problem solving.
+          </p>
+    </div>
+
+      <div class="card it">
+        <div class="tag mono" style="font-size: 11px">2024 — 2026</div>
+          <h3>Senior High School, GAS</h3>
+            <p>
+            Lamberto H. Tirol National High School · Built a foundation in
+            mathematics, science, and computing.
+            </p>
+        </div>
+
+      <div class="card it">
+        <div class="tag mono" style="font-size: 11px">2020 — 2024</div>
+          <h3>Junior High School</h3>
+          <p>
+            Lamberto H. Tirol National High School · First introduced to
+            computers and basic programming concepts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+
+<!-- ============== CERTIFICATIONS & ACHIEVEMENTS SECTION ============== -->
+<!-- Certificate preview, course details, and link to the certificate PDF. -->
+<section id="achievements">
+  <div class="tag mono">[06] Certifications &amp; achievements</div>
+  <h2>My <em>certificate and what I achieved.</em></h2>
+
+  <div class="card certificate-card">
+    <a class="certificate-preview" href="certificates/certificate.pdf" target="_blank" rel="noopener" aria-label="Open DataCamp certificate PDF">
+      <img src="certificates/certificate-preview.jpg" alt="DataCamp Statement of Accomplishment for Understanding Prompt Engineering">
+    </a>
+    <div class="certificate-details">
+      <h3>Understanding Prompt Engineering</h3>
+      <p>
+        Completed DataCamp’s one-hour course on November 26, 2026. The course
+        covers the fundamentals of writing effective prompts for AI systems.
+      </p>
+      <a class="btn p" href="certificates/certificate.pdf" target="_blank" rel="noopener">View certificate PDF</a>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- ============== EXPERIENCE SECTION ============== -->
+<!-- Practical project and open-source experience cards. -->
+<section id="experience">
+      <div class="tag mono">[07] What I’ve done</div>
+      <h2>Hands-on<em> experience.</em></h2>
+
+      <div class="exp">
+        <div class="card">
+          <i>💻</i>
+          <h3 href="">Personal Web Projects</h3>
+          <span class="tg mono">2025 — Present</span>
+          <p>
+            Designing and building small websites and tools to practice
+            front-end development and UI design.
+          </p>
+        </div>
+        
+        <div class="card">
+          <i>🔀</i>
+          <h3>Open Source Contributor</h3>
+          <span class="tg mono">2026 — Present</span>
+          <p>
+            Contributing small fixes and improvements to beginner-friendly open
+            source repositories on GitHub.
+          </p>
+          <a href="https://github.com/DREITOTI?tab=repositories">Link here</a>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- Contact methods, social profiles, and location map. -->
+    <section id="contact">
+      <div class="tag mono">[08] Connect with me</div>
+      <h2>Let’s <em>talk.</em></h2>
+      <div class="contact-grid">
+        <div class="contact-details">
+          <p>Email is the fastest way to reach me.</p>
+          <div class="mail mono">
+            <i>$ mail</i> <span id="mail">adriancoscolluela1@gmail.com</span>
+          </div>
+          <br />
+          <button class="btn p" id="copy">Copy email</button
+          ><a class="btn" href="mailto:adriancoscolluela1@gmail.com"
+            >Send an email</a
+          >
+          <div class="nodes">
+            <a href="https://github.com/DREITOTI" target="_blank" rel="noopener"
+              ><small class="mono">node://01</small>GitHub<br /><span
+                >github.com/DREITOTI</span
+              ></a
+            >
+            <a
+              href="https://www.instagram.com/hajeianzx/"
+              target="_blank"
+              rel="noopener"
+              ><small class="mono">node://02</small>Instagram<br /><span
+                >@hajeianzx</span
+              ></a
+            >
+            <a href="https://youtube.com/@drei_toti" target="_blank" rel="noopener"
+              ><small class="mono">node://03</small>YouTube<br /><span
+                >@drei_toti</span
+              ></a
+            >
+            <a
+              href="https://www.facebook.com/dreitoti"
+              target="_blank"
+              rel="noopener"
+              ><small class="mono">node://04</small>Facebook<br /><span
+                >dreitoti</span
+              ></a
+            >
+          </div>
+        </div>
+
+
+        <aside class="contact-map">
+          <div class="contact-map-heading">
+            <div>
+              <span class="contact-map-kicker mono">LOCATION / 01</span>
+              <h3>Aklan State University, Kalibo</h3>
+            </div>
+            <span class="contact-map-badge mono"><span></span> PHILIPPINES</span>
+          </div>
+          <div class="contact-map-canvas">
+            <iframe
+              class="contact-map-frame"
+              title="Interactive map of Aklan State University, Kalibo"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=122.369%2C11.698%2C122.386%2C11.708&layer=mapnik&marker=11.7031882%2C122.3776722"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            ></iframe>
+          </div>
+          <div class="contact-map-footer">
+            <span class="contact-map-coordinates mono">11.7032° N · 122.3777° E</span>
+            <a
+              class="contact-map-link"
+              href="https://www.openstreetmap.org/?mlat=11.7031882&mlon=122.3776722#map=17/11.7031882/122.3776722"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Explore map <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+
+    
+    <!-- Copyright and current local time. -->
+    <footer class="mono">
+      © <span id="year"></span> Adrian · Kalibo · <span id="ft">--:--</span> PHT
+    </footer>
+
+    <!-- Floating page controls and image lightbox overlay. -->
+    <button id="up" title="Back to top">↑</button>
+    <div id="toast">Copied</div>
+    <div id="lb"><img alt="" /></div>
+
+
+  </body>
+
+
+<!-- Page behavior: shared interactions, responsive navigation, gallery, and skills. -->
+<!-- SCRIPTS -->
+  <script src="js/app.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/skills.js"></script>
+</html>

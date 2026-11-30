@@ -1,0 +1,548 @@
+/* Enable system-preference dark colors when no light theme is explicitly selected. */
+@media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #06060b;
+          --s: #0d0d15;
+          --t: #f4f4f8;
+          --m: #8b8b9c;
+          --a: #43d26c;
+          --l: #1c1c28;
+          --dot: #2a2a3c;
+          color-scheme: dark;
+        }
+      }
+
+/* Motion used by floating labels and rotating skill-orbit elements. */
+@keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fl {
+        50% {
+          transform: translateY(-8px);
+        }
+}
+
+
+/* General layout adjustments as the viewport narrows. */
+@media (max-width: 980px) {
+        nav {
+          padding-inline: 4vw;
+        }
+        section {
+          padding-inline: 5vw;
+        }
+        .hero {
+          gap: 20px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 760px) {
+        html {
+          scroll-padding-top: 72px;
+        }
+        nav {
+          gap: 8px;
+          padding: 8px 4vw;
+        }
+        .lg {
+          flex: none;
+          gap: 7px;
+        }
+        /* Keep navigation links from forcing the header wider than the viewport. */
+        .nl {
+          flex: 1;
+          justify-content: flex-end;
+        }
+        .nl a {
+          padding-inline: 8px;
+          font-size: 12px;
+        }
+        .hero,
+        .two,
+        .sk,
+        .exp {
+          grid-template-columns: 1fr;
+        }
+        .certificate-card {
+          grid-template-columns: 1fr;
+          max-width: 320px;
+        }
+        section {
+          padding: 64px 5vw;
+        }
+        .lg small {
+          display: none;
+        }
+        .emb {
+          max-width: 300px;
+          margin-top: 8px;
+        }
+        .gal {
+          columns: 2 180px;
+        }
+        .orbit {
+          max-width: 320px;
+          margin-inline: auto;
+        }
+        .nodes {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        nav {
+          padding-inline: 12px;
+        }
+        .lg {
+          font-size: 0;
+        }
+        .lg img {
+          width: 30px;
+          height: 30px;
+        }
+        #th {
+          width: 32px;
+          height: 32px;
+          margin-left: 2px;
+        }
+        section {
+          padding: 52px 20px;
+        }
+        h1 {
+          font-size: clamp(2.25rem, 14vw, 3.4rem);
+        }
+        h2 {
+          font-size: clamp(1.75rem, 10vw, 2.5rem);
+        }
+        .hero {
+          gap: 18px;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        .emb {
+          max-width: 260px;
+        }
+        .stats {
+          gap: 8px;
+          margin-top: 28px;
+        }
+        .stats .card {
+          padding: 16px 14px;
+        }
+        .stats b {
+          font-size: 1.5rem;
+        }
+        .two {
+          gap: 18px;
+        }
+        .kv {
+          grid-template-columns: 1fr;
+        }
+        .learn li {
+          display: block;
+        }
+        .learn span {
+          display: block;
+          margin: 2px 0 0 15px;
+          padding: 0;
+        }
+        .gal {
+          columns: 1;
+        }
+        .card {
+          padding: 18px;
+        }
+        .sk {
+          gap: 12px;
+        }
+        .chips {
+          gap: 5px;
+        }
+        .chip {
+          padding-inline: 9px;
+        }
+        .tl {
+          padding-left: 24px;
+        }
+        .it::before {
+          left: -24px;
+        }
+        .exp {
+          gap: 12px;
+        }
+        .mail {
+          padding: 10px 12px;
+          font-size: 0.82rem;
+        }
+        .nodes {
+          grid-template-columns: 1fr;
+        }
+        .btn {
+          max-width: 100%;
+          justify-content: center;
+        }
+        /* .btn:hover{
+          max-width: 100%;
+          justify-content: center;
+          color: #2121c0;
+        } */
+        #up {
+          right: 12px;
+          bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        }
+
+
+      }
+      @media (max-width: 360px) {
+        section {
+          padding-inline: 16px;
+        }
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .badge {
+          font-size: 11px;
+        }
+      }
+      @media (max-height: 600px) and (orientation: landscape) {
+        nav {
+          padding-block: 6px;
+        }
+        section {
+          padding-top: 44px;
+          padding-bottom: 44px;
+        }
+        #up {
+          width: 34px;
+          height: 34px;
+        }
+      }
+
+      .nl {
+        min-width: 0;
+      }
+
+      .nl a {
+        flex: none;
+      }
+
+      @media (max-width: 1100px) {
+        nav {
+          padding-inline: 4vw;
+        }
+
+        .nl {
+          gap: 2px;
+        }
+
+        .nl a {
+          padding-inline: 8px;
+          font-size: 12px;
+        }
+      }
+
+      /* Reflow the navigation links into a centered second row on small screens. */
+      @media (max-width: 760px) {
+        html {
+          scroll-padding-top: 112px;
+        }
+
+        nav {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 6px 12px;
+          padding: 8px 16px;
+        }
+
+        .nl {
+          grid-column: 1;
+          grid-row: 2;
+          justify-content: center;
+          flex-wrap: wrap;
+          overflow: visible;
+        }
+
+        .nl a {
+          padding: 5px 8px;
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        nav {
+          padding-inline: 10px;
+        }
+
+        .nl {
+          column-gap: 0;
+        }
+
+        .nl a {
+          padding-inline: 6px;
+          font-size: 11px;
+        }
+      }
+
+      /* Layout and visibility rules for the compact mobile navigation controls. */
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: none;
+      }
+
+      .nav-actions #th {
+        margin: 0;
+      }
+
+
+
+
+/* =========== NAVIGATION BAR =========== */
+      /* Mobile menu toggle and dropdown navigation layout. */
+      @media (max-width: 760px) {
+        nav {
+          position: fixed;
+          left: 0;
+          right: 0;
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 8px 16px;
+        }
+
+        .nav-toggle {
+          display: flex;
+          flex: none;
+          width: 40px;
+          height: 40px;
+          padding: 10px;
+          flex-direction: column;
+          justify-content: space-between;
+          border: 1px solid var(--l);
+          border-radius: 10px;
+          background: var(--s);
+          cursor: pointer;
+        }
+
+        .nav-toggle span {
+          width: 100%;
+          height: 2px;
+          border-radius: 2px;
+          background: var(--t);
+        }
+
+        .nl {
+          display: none;
+          position: absolute;
+          top: calc(100% + 6px);
+          left: 12px;
+          right: 12px;
+          z-index: 32;
+          padding: 8px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 2px;
+          overflow: visible;
+          border: 1px solid var(--l);
+          border-radius: 12px;
+          background: var(--s);
+          box-shadow: 0 12px 30px #0002;
+        }
+
+        .nl.open {
+          display: flex;
+        }
+
+        .nl a {
+          padding: 10px 12px;
+          font-size: 14px;
+        }
+      }
+
+/* =========== PROJECTS RESPONSIVENESS =========== */
+      /* Reduce the project grid columns on tablets and phones. */
+      @media (max-width: 980px) {
+        .projects-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-preview {
+          min-height: 160px;
+        }
+
+        .project-content p {
+          min-height: auto;
+        }
+
+        .project-links {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        .project-links .btn {
+          width: 100%;
+        }
+      }
+
+/* =========== GALLERY CAROUSEL RESPONSIVENESS =========== */
+      /* Adapt carousel spacing, card sizing, and controls to smaller screens. */
+      @media (max-width: 980px) {
+        #gallery .gallery-shell {
+          gap: 8px;
+        }
+
+        #gallery .gallery-card {
+          flex-basis: min(280px, 66vw);
+        }
+
+        #gallery .gallery-card img {
+          height: clamp(240px, 38vw, 360px);
+        }
+
+        #gallery .gallery-nav {
+          flex-basis: 38px;
+          width: 38px;
+          height: 38px;
+        }
+      }
+
+      /* Adjust gallery spacing, card sizing, and indicators for mobile. */
+      @media (max-width: 760px) {
+        #gallery {
+          padding-inline: 20px;
+        }
+
+        #gallery .gal {
+          margin-top: 18px;
+        }
+
+        #gallery .gallery-track {
+          gap: 10px;
+          padding: 6px 1px 12px;
+          scroll-padding-inline: 1px;
+        }
+
+        #gallery .gallery-card {
+          flex-basis: min(280px, 82vw);
+        }
+
+        #gallery .gallery-card img {
+          height: clamp(250px, 82vw, 390px);
+        }
+
+        #gallery .gallery-number {
+          padding: 9px 10px;
+        }
+
+        #gallery .gallery-dots {
+          max-width: 100%;
+          justify-content: flex-start;
+          overflow-x: auto;
+          scrollbar-width: none;
+          padding: 4px 2px;
+        }
+
+        #gallery .gallery-dots::-webkit-scrollbar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        #gallery {
+          padding-inline: 16px;
+        }
+
+        #gallery .gallery-card {
+          flex-basis: calc(100vw - 32px);
+        }
+
+        #gallery .gallery-card img {
+          height: min(110vw, 420px);
+        }
+
+        #gallery .gallery-dots {
+          gap: 6px;
+        }
+
+        #gallery .gallery-dot {
+          flex: 0 0 7px;
+          width: 7px;
+          height: 7px;
+        }
+
+        #gallery .gallery-dot.on {
+          flex-basis: 20px;
+          width: 20px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        #gallery {
+          padding-inline: 12px;
+        }
+
+        #gallery .gallery-card {
+          flex-basis: calc(100vw - 24px);
+        }
+
+        #gallery .gallery-card img {
+          height: 105vw;
+          max-height: 390px;
+        }
+      }
+
+      @media (max-height: 600px) and (orientation: landscape) {
+        #gallery .gallery-card {
+          flex-basis: min(220px, 38vw);
+        }
+
+        #gallery .gallery-card img {
+          height: 220px;
+        }
+      }
+
+      /* Stack contact content and resize the embedded map on mobile. */
+      @media (max-width: 760px) {
+        .contact-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 20px;
+        }
+
+        .contact-map-frame {
+          min-height: 240px;
+          aspect-ratio: 1.2 / 1;
+        }
+
+        .contact-map {
+          padding: 16px;
+        }
+
+        .contact-map-heading,
+        .contact-map-footer {
+          align-items: flex-start;
+        }
+
+        .contact-map-badge {
+          font-size: 8px;
+        }
+
+        .contact-map-coordinates {
+          padding-top: 8px;
+        }
+      }

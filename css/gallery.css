@@ -1,0 +1,161 @@
+/* Gallery carousel is scoped only to the #gallery section. */
+
+/* Gallery viewport and horizontal scrolling track. */
+#gallery .gal {
+  position: relative;
+  columns: unset;
+  column-gap: 0;
+  margin-top: 24px;
+}
+
+#gallery .gallery-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#gallery .gallery-track {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px 2px 16px;
+}
+
+#gallery .gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual photo cards, image crops, hover appearance, and captions. */
+#gallery .gallery-card {
+  flex: 0 0 min(320px, 72vw);
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid var(--l);
+  border-radius: 14px;
+  background: var(--s);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+#gallery .gallery-card img {
+  width: 100%;
+  height: clamp(260px, 42vw, 430px);
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+#gallery .gallery-card:hover img {
+  transform: scale(1.025);
+  filter: brightness(0.96);
+}
+
+#gallery .gallery-number {
+  display: block;
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--m);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Previous/next carousel controls and their hover and disabled states. */
+#gallery .gallery-nav {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--l);
+  border-radius: 50%;
+  background: var(--s);
+  color: var(--t);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: 180ms ease;
+}
+
+#gallery .gallery-nav:hover,
+#gallery .gallery-nav:focus-visible {
+  border-color: var(--a);
+  color: var(--a);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+#gallery .gallery-nav:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#gallery .gallery-nav:disabled:hover {
+  border-color: var(--l);
+  color: var(--t);
+  transform: none;
+}
+
+/* Clickable position indicators for choosing a gallery photo. */
+#gallery .gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+#gallery .gallery-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dot);
+  cursor: pointer;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+#gallery .gallery-dot.on {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--a);
+}
+
+/* Lightbox image sizing when a gallery photo is opened. */
+#lb {
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+#lb img {
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+}
+
+/* Smaller-screen gallery card sizing and carousel navigation behavior. */
+@media (max-width: 760px) {
+  #gallery .gallery-card {
+    flex-basis: min(280px, 78vw);
+  }
+
+  #gallery .gallery-card img {
+    height: clamp(240px, 78vw, 380px);
+  }
+
+  #gallery .gallery-nav {
+    display: none;
+  }
+}
