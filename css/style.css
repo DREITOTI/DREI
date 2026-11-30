@@ -66,10 +66,38 @@ html {
 body {
   margin: 0;
   width: 100%;
+  position: relative;
+  isolation: isolate;
   overflow-x: hidden;
   background: var(--bg) radial-gradient(var(--dot) 1px, transparent 1px) 0 0/28px 28px;
   color:var(--t);
   font: 15px/1.65 Inter, system-ui,sans-serif;
+}
+
+/* Soft background spotlight that follows the desktop pointer. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    520px circle at var(--cursor-x, 50vw) var(--cursor-y, 50vh),
+    color-mix(in srgb, var(--a) 13%, transparent),
+    transparent 74%
+  );
+  transition: opacity 250ms ease;
+}
+
+body.cursor-glow-active::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    display: none;
+  }
 }
 
 body::before {
