@@ -386,7 +386,40 @@ body::before {
         border: 5px solid var(--t);
         background: var(--s);
         box-shadow: 0 0 60px color-mix(in srgb, var(--a) 40%, transparent);
+        transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+        animation: portrait-float 3.4s ease-in-out infinite;
       }
+
+
+      /* PICTURE SA HOME PAGE EFFECTs */
+      @keyframes portrait-float {
+        0%,
+        100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: 0 -5px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .emb .c {
+          animation: none;
+        }
+      }
+
+      .emb .c:hover {
+        transform: translateY(1px) scale(1.03);
+        border-color: var(--a);
+        box-shadow: 0 12px 38px color-mix(in srgb, var(--a) 45%, transparent);
+      }
+
+
+
+
+
+
+
       .emb .c img {
         width: 100%;
         height: 100%;
