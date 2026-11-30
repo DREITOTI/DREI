@@ -383,9 +383,28 @@ body::before {
         inset: 9%;
         border-radius: 50%;
         overflow: hidden;
+        transform-style: preserve-3d;
         border: 5px solid var(--t);
         background: var(--s);
         box-shadow: 0 0 60px color-mix(in srgb, var(--a) 40%, transparent);
+      }
+      /* Spin the circular home portrait like a coin while it is hovered. */
+      .emb .c:hover {
+        animation: coin-spin 700ms ease-in-out infinite alternate;
+      }
+      @keyframes coin-spin {
+        from {
+          transform: perspective(700px) rotateY(0deg) scaleX(1);
+        }
+        to {
+          transform: perspective(700px) rotateY(180deg) scaleX(0.18);
+        }
+      }
+      /* Use a small static response when motion is reduced. */
+      @media (prefers-reduced-motion: reduce) {
+        .emb .c:hover {
+          transform: scaleX(0.92);
+        }
       }
       .emb .c img {
         width: 100%;
