@@ -5,6 +5,43 @@ const $ = (s) => document.querySelector(s),
 /* Stores the active theme-transition timer so it can be restarted cleanly. */
 let themeTransitionTimeout;
 
+/* Smoothly ease a subtle background spotlight toward the desktop pointer. */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let targetX = innerWidth / 2,
+    targetY = innerHeight / 2,
+    currentX = targetX,
+    currentY = targetY,
+    glowFrame = 0;
+
+  function moveBackgroundGlow() {
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+    document.documentElement.style.setProperty("--cursor-x", `${currentX}px`);
+    document.documentElement.style.setProperty("--cursor-y", `${currentY}px`);
+
+    if (Math.abs(targetX - currentX) > 0.5 || Math.abs(targetY - currentY) > 0.5) {
+      glowFrame = requestAnimationFrame(moveBackgroundGlow);
+    } else {
+      glowFrame = 0;
+    }
+  }
+
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    targetX = event.clientX;
+    targetY = event.clientY;
+    document.body.classList.add("cursor-glow-active");
+    if (!glowFrame) glowFrame = requestAnimationFrame(moveBackgroundGlow);
+  }, { passive: true });
+
+  addEventListener("pointerleave", () => {
+    targetX = innerWidth / 2;
+    targetY = innerHeight / 2;
+    document.body.classList.remove("cursor-glow-active");
+    if (!glowFrame) glowFrame = requestAnimationFrame(moveBackgroundGlow);
+  });
+}
 
 
 
