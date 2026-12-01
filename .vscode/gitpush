@@ -1,0 +1,4 @@
+cd /Users/drei/Desktop/NEW
+git add js/gallery.js
+git commit -m "Describe your change"
+git push
