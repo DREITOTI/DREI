@@ -286,25 +286,38 @@ body::before {
         padding: 22px;
       }
       /* Certificate preview and details layout. */
+      .certificates-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 24px;
+      }
       .certificate-card {
         display: grid;
         grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
         align-items: center;
         gap: 24px;
+        width: 100%;
         max-width: 760px;
         padding: 16px;
       }
       .certificate-preview {
         display: block;
+        width: 100%;
+        aspect-ratio: 560 / 323;
         overflow: hidden;
         border: 1px solid var(--l);
         border-radius: 10px;
         line-height: 0;
       }
-      .certificate-preview img {
+      .certificate-preview img,
+      .certificate-preview object {
         display: block;
         width: 100%;
-        height: auto;
+        height: 100%;
+      }
+      .certificate-preview img {
+        object-fit: cover;
       }
       .certificate-details h3 {
         margin: 0 0 8px;
